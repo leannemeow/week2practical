@@ -95,8 +95,61 @@ namespace week2practical
             ////BuildSwitchStatement();
             ////DebuggingExample();
 
+            //do
+            //{
+            //    Printmenu();
+            //    Console.WriteLine(GetMessage(InputOption()));
+            //} while (InputOption() != 0);
 
 
         }
+        
+        static void Printmenu()
+        {
+            Console.Clear();
+            Console.WriteLine("Choose your lang");
+            Console.WriteLine("1. Hello in French");
+            Console.WriteLine("2. Hello in Spanish");
+            Console.WriteLine("3. Hello in German");
+            Console.WriteLine("4. Hello in Italian ");
+            Console.WriteLine("0. Exit application ");
+        }
+
+        static int InputOption()
+        {
+            try
+            {
+                int choice = Convert.ToInt32(Console.ReadLine());
+
+                return choice;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error. {ex.Message}");
+                return -1;
+            }
+        }
+
+        static String GetMessage(int lang)
+        {
+
+            switch (lang)
+            {
+                case 1:
+                    return ("Salut");                
+                case 2:
+                    return ("Hola");
+                case 3:
+                    return("Hallo");
+                case 4:
+                    return ("Ciao");
+                case 0:
+                    return ("byeeeee");
+                default:
+                    return ("Invalid choice. Please try again.");
+            }
+        }
+
+
     }
 }
